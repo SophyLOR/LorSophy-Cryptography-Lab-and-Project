@@ -1,0 +1,17 @@
+Lab #4: Mini-CTF (Cat Leak)
+
+{(?:\x6d\x65\x6f\x77){2}\}$
+
+Hexadecimal characters in ASCII
+
+\x6d = m
+\x65 = e
+\x6f = o
+\x77 = w
+{2} mean it repeats twice
+
+Combining these Hexadecimal characters
+\x6d\x65\x6f\x77 = meowmeow
+
+Answer = Flag formats : cryptoCTF{meowmeow}
+
