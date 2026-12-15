@@ -7,10 +7,14 @@ from monitoring.logger import event_log
 from gui.dashboard import DashboardPage
 from gui.video_page import VideoPage
 
-
 NAV = ["Dashboard", "Meeting Room", "Video Encryption", "Audio Encryption",
        "Network Traffic", "E2EE Simulation", "Attacker Simulation",
        "Security Analysis", "Settings", "Exit"]
+
+
+PHASE_OF = {"Meeting Room": 5, "Audio Encryption": 4,
+            "Network Traffic": 5, "E2EE Simulation": 6,
+            "Attacker Simulation": 7, "Security Analysis": 8}
 
 
 class FuturePage(QWidget):
@@ -91,7 +95,7 @@ class MainWindow(QMainWindow):
         wrap = QVBoxLayout(); wrap.setContentsMargins(18, 14, 18, 14)
         wrap.addWidget(self.stack)
         outer.addLayout(wrap, 1)
-        event_log.info("app", "Application started (Phase 1: foundation)")
+        event_log.info("app", "Application started")
 
     def closeEvent(self, e):
         for i in range(self.stack.count()):

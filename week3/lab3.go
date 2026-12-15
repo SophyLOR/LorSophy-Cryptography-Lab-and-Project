@@ -1,55 +1,59 @@
 package main
 
 import (
-	"bufio"
 	"fmt"
-	"log"
-	"os"
-	"go-lab-w3/utils/crack"
 )
 
+func myAnd (a, b int ){
+	c := a & b
+	fmt.Printf("\n Bitwise AND: %d & %d = %d", a,b,c)
+}
 
-const targetHash = "485f5c36c6f8474f53a3b0e361369ee3e32ee0de2f368b87b847dd23cb284b316bb0f026ada27df76c31ae8fa8696708d14b4d8fa352dbd8a31991b90ca5dd38"
+func myOR (a, b int ){
+	c := a & b
+	fmt.Printf("\n Bitwise OR: %d | %d = %d", a,b,c)
+}
+
+func myXOR (a, b int ){
+	c := a & b
+	fmt.Printf("\n Bitwise AND: %d ^ %d = %d", a,b,c)
+}
+
+func myNOT (a, b int ){
+	c := a & b
+	fmt.Printf("\n Bitwise OR: %d = %d", a,c)
+}
+
+//x := 10
+//result := x << 3 // 10 * (2^3) = 10 * 8 = 80
+
+func myShift (a, b int){
+	shift = b 
+	if shift <  0 {
+
+	}
+
+	
+	
+	
+	leftShift = int(a << b )
+	rightShift = int(a >> b)
+	
+	fmt.Printf("\nLeft Shift: %d << %d = %d", a,b, leftShift)
+	fmt.Printf("\nRight Shift: %d >> %d= %d" , a,b, rightShift)
+
+		
+}
+
 
 func main() {
-	wordlistPath := "wordlists/nord_vpn.txt"
+	var a, b int
 
-	file, err := os.Open(wordlistPath)
-	if err != nil {
-		log.Fatalf("failed to open wordlist: %v", err)
-	}
-	defer file.Close()
+	fmt.Print("Enter the first integer (a): ")
+	fmt.Print(&a)
+	fmt.Print("Enter the second integer (b): ")
+	fmt.Scan(&b)
 
-	fmt.Printf("Starting SHA512 crack\nTarget hash: %s\nWordlist: %s\n", targetHash, wordlistPath)
 
-		scanner := bufio.NewScanner(file)
-
-	var attempts int
-	var crackedPassword string
-	var found bool 
-
-	for scanner.Scan () {
-		word := scanner.Text()
-		attempts++
-
-		hash := crack.HashSHA512(word)
-		fmt.Printf("[%d] trying %q = %s\n", attempts, word, hash)
-
-		if hash == targetHash {
-			found = true
-			crackedPassword = word
-			break
-		}
-
-	}
-
-	if err := scanner.Err(); err != nil {
-		log.Fatalf("Error reading wordlist: %v", err)
-	}
-	if found {
-		fmt.Printf("\nPassword found\n %d attempts.\n", attempts)
-		fmt.Printf("\nPassword: %s\n", crackedPassword)
-	} else {
-		fmt.Println("\nPassword not found.")
-	}
+	
 }
